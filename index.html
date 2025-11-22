@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VIGHNAHARTA AUTOMOBILE & SERVICE</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------
+       Brand / Theme variables
+       ------------------------- */
+    :root{
+      --primary-900: #1e3a8a; /* deep blue */
+      --primary-600: #2563eb;
+      --accent: #3b82f6;
+      --bg: #fbfdff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --line: #e6e9ef;
+      --radius: 12px;
+      --container: 1200px;
+      --shadow-1: 0 6px 18px rgba(16,24,40,0.06);
+      --shadow-2: 0 10px 34px rgba(16,24,40,0.08);
+    }
+
+    /* -------------------------
+       Base
+       ------------------------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--muted);
+      background:linear-gradient(180deg, var(--bg), #f7fbff 200px);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:28px 20px;
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* -------------------------
+       Container / Header
+       ------------------------- */
+    .site{max-width:var(--container);margin:0 auto}
+    header.header{
+      background:var(--card);
+      border-radius:14px;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      box-shadow:var(--shadow-1);
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo-box{
+      width:72px;height:72px;border-radius:10px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,var(--bg));
+    }
+    .logo-box img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand h1{font-family:"Poppins",sans-serif;margin:0;font-size:18px;color:var(--primary-900);line-height:1}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav.main-nav{display:flex;gap:10px;align-items:center}
+    nav.main-nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted);font-size:14px}
+    nav.main-nav a:hover{background:var(--bg);color:var(--primary-900)}
+    .cta-btn{background:var(--primary-600);color:white;padding:9px 14px;border-radius:8px;font-weight:700;border:1px solid rgba(0,0,0,0.04)}
+
+    /* -------------------------
+       Hero + layout
+       ------------------------- */
+    .hero{
+      margin-top:20px;display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;
+    }
+    .card{
+      background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow-1);border:1px solid var(--line);
+    }
+    .hero-left h2{margin:0 0 8px 0;font-family:"Poppins";font-size:26px;color:var(--primary-900)}
+    .lead{margin:0 0 16px 0;color:var(--muted);font-size:15px}
+
+    .hero-ctas{display:flex;gap:12px;margin-top:8px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:600;border:1px solid transparent}
+    .btn-primary{background:var(--primary-600);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,0.12)}
+    .btn-outline{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+    /* -------------------------
+       Inventory layout (sidebar + grid)
+       ------------------------- */
+    .inventory{
+      margin-top:18px;display:grid;grid-template-columns:280px 1fr;gap:18px;
+    }
+
+    /* sidebar filters */
+    .filters h4{margin:0 0 8px 0;color:var(--primary-900);font-family:"Poppins"}
+    .filter-group{margin-bottom:12px}
+    .filter-group label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .filter-group input, .filter-group select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+    /* inventory grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .bike{
+      border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);
+      border:1px solid var(--line);box-shadow:0 8px 22px rgba(16,24,40,0.04);display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .bike:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+    .bike .img{
+      height:160px;background:linear-gradient(180deg,#f7fafc,#fff);display:flex;align-items:center;justify-content:center;color:#bfc9d6;font-weight:700;
+    }
+    .bike .content{padding:14px;display:flex;flex-direction:column;gap:8px}
+    .bike h3{margin:0;font-size:16px;color:var(--primary-900);font-weight:700}
+    .meta{font-size:13px;color:var(--muted)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .price{color:var(--primary-900);font-weight:800}
+
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .actions button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+    .actions .buy{background:var(--primary-600);color:#fff;border:none}
+
+    /* -------------------------
+       Footer
+       ------------------------- */
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media(max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .inventory{grid-template-columns:1fr}
+      .logo-box{width:64px;height:64px}
+    }
+    @media(max-width:520px){
+      .logo-box{width:56px;height:56px}
+      .hero-left h2{font-size:22px}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <!-- local logo path; update if you host elsewhere -->
+          <img src="/mnt/data/A_circular_logo_design_represents_Vighnaharta_Auto.png" alt="VIGHNAHARTA logo">
+        </div>
+        <div>
+          <h1>VIGHNAHARTA AUTOMOBILE & SERVICE</h1>
+          <p>Trusted Two-Wheeler Experts.</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main nav">
+        <a href="#inventory">Inventory</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="cta-btn" href="#book">Book Service</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="card hero-left">
+        <h2 id="hero-title">Find the bike that fits your life</h2>
+        <p class="lead">New & certified pre-owned two-wheelers. Transparent pricing, expert servicing and genuine accessories.</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#inventory">Browse Inventory</a>
+          <a class="btn btn-outline" href="#book">Get a Quote</a>
+        </div>
+
+        <!-- quick highlights -->
+        <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+          <div style="min-width:160px" class="card" aria-hidden="true">
+            <strong style="color:var(--primary-900);display:block">60-point inspection</strong>
+            <small class="muted">Full mechanical & electrical checks</small>
+          </div>
+          <div style="min-width:160px" class="card" aria-hidden="true">
+            <strong style="color:var(--primary-900);display:block">Warranty</strong>
+            <small class="muted">30-day limited warranty for peace of mind</small>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="quick-info">
+        <h4 id="quick-info" style="margin:0 0 8px 0;color:var(--primary-900);font-family:Poppins">Quick Info</h4>
+        <p class="muted" style="margin:0 0 12px 0">45 Rider Lane, TwoWheeler Town · Mon–Sat: 9am–7pm</p>
+        <p class="muted"><strong style="color:var(--primary-900)">Call:</strong> +91 98xxxx xxxxx</p>
+        <div style="margin-top:14px">
+          <a class="btn btn-outline" href="#contact">Contact Us</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Inventory with sidebar filters -->
+    <section class="inventory" id="inventory" aria-label="Inventory">
+      <!-- Filters (left) -->
+      <aside class="card filters" aria-labelledby="filters-heading">
+        <h4 id="filters-heading">Filter Inventory</h4>
+
+        <div class="filter-group">
+          <label>Search</label>
+          <input id="search" placeholder="Make, model, year or CC">
+        </div>
+
+        <div class="filter-group">
+          <label>Type</label>
+          <select id="type">
+            <option value="">All</option>
+            <option>Scooter</option>
+            <option>Motorcycle</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Price (max)</label>
+          <input id="maxprice" type="number" placeholder="e.g., 150000">
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="apply" class="btn btn-primary" style="flex:1">Apply</button>
+          <button id="reset" class="btn btn-outline" style="flex:1">Reset</button>
+        </div>
+      </aside>
+
+      <!-- Inventory Grid (right) -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;color:var(--primary-900);font-family:Poppins">Available Bikes</h3>
+          <div class="muted" id="count">3 items</div>
+        </div>
+
+        <div class="grid" id="grid">
+          <!-- Card template repeated - these will be filled by JS below -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Contact (quick) -->
+    <section style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card">
+        <h4 style="margin:0 0 8px 0;color:var(--primary-900);font-family:Poppins">Services</h4>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Servicing & Repairs</li>
+          <li>Accessories & Helmets</li>
+          <li>Financing & Insurance</li>
+          <li>Custom Upgrades</li>
+        </ul>
+      </div>
+      <div class="card" id="contact" aria-labelledby="contact-heading">
+        <h4 id="contact-heading" style="margin:0 0 8px 0;color:var(--primary-900);font-family:Poppins">Contact</h4>
+        <p class="muted" style="margin:0 0 10px 0">Want us to call you back? Send a message and we'll be in touch.</p>
+        <form id="contactForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input name="name" placeholder="Name" style="padding:10px;border-radius:8px;border:1px solid var(--line)">
+            <input name="phone" placeholder="Phone" style="padding:10px;border-radius:8px;border:1px solid var(--line)">
+          </div>
+          <textarea name="message" placeholder="Message" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid var(--line);min-height:100px"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn btn-primary" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> VIGHNAHARTA AUTOMOBILE & SERVICE — Trusted Two-Wheeler Experts.
+    </footer>
+  </div>
+
+  <script>
+    // -------------------------
+    // Demo inventory data (JS)
+    // -------------------------
+    const inventory = [
+      { id:1, make:'Royal Enfield', model:'Classic 350', year:2021, cc:349, km:5400, price:210000, type:'Motorcycle', img:'' },
+      { id:2, make:'Honda', model:'Activa 6G', year:2022, cc:109, km:1200, price:78000, type:'Scooter', img:'' },
+      { id:3, make:'Bajaj', model:'Pulsar 150', year:2020, cc:150, km:8200, price:90000, type:'Motorcycle', img:'' }
+    ];
+
+    const grid = document.getElementById('grid');
+    const count = document.getElementById('count');
+    const search = document.getElementById('search');
+    const type = document.getElementById('type');
+    const maxprice = document.getElementById('maxprice');
+
+    function render(items){
+      grid.innerHTML = '';
+      items.forEach(b=>{
+        const el = document.createElement('article');
+        el.className = 'bike';
+        el.innerHTML = `
+          <div class="img">${b.img ? `<img src="${b.img}" style="width:100%;height:100%;object-fit:cover"/>` : '<svg width="120" height="70" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="70" fill="#f3f6fb"/></svg>'}</div>
+          <div class="content">
+            <h3>${b.make} ${b.model}</h3>
+            <div class="meta">${b.year} • ${b.cc} cc • ${b.km.toLocaleString()} km</div>
+            <div class="row"><div class="price">₹${b.price.toLocaleString()}</div></div>
+            <div class="actions">
+              <button class="btn">View</button>
+              <button class="buy">Enquire</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+      count.textContent = items.length + ' items';
+    }
+
+    // initial render
+    render(inventory);
+
+    // filter logic
+    function applyFilters(){
+      const q = (search.value || '').trim().toLowerCase();
+      const t = (type.value || '').trim();
+      const p = Number(maxprice.value) || Infinity;
+
+      const filtered = inventory.filter(b=>{
+        const text = (b.make + ' ' + b.model + ' ' + b.year + ' ' + b.cc).toLowerCase();
+        const matchText = !q || text.includes(q);
+        const matchType = !t || b.type === t;
+        const matchPrice = b.price <= p;
+        return matchText && matchType && matchPrice;
+      });
+      render(filtered);
+    }
+
+    document.getElementById('apply').addEventListener('click', applyFilters);
+    document.getElementById('reset').addEventListener('click', ()=>{
+      search.value=''; type.value=''; maxprice.value='';
+      render(inventory);
+    });
+
+    // contact form demo
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Thanks — we received your message (demo).');
+      e.target.reset();
+    });
+
+    // year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
